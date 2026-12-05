@@ -46,12 +46,16 @@ font-size:17px;font-weight:700;border:1px solid #d3e5f7;box-shadow:0 4px 14px rg
 </main>
 <script>
 (function(){var u=navigator.userAgent,A=/Android/i.test(u),I=/iPhone|iPad|iPod/i.test(u);
-document.addEventListener("click",function(e){var a=e.target.closest("a[data-ios]");if(!a||(!A&&!I))return;
-e.preventDefault();var w=a.href;
-if(A){location.href=a.dataset.and+"S.browser_fallback_url="+encodeURIComponent(w)+";end";return}
-var t=setTimeout(function(){location.href=w},1400);
-document.addEventListener("visibilitychange",function(){if(document.hidden)clearTimeout(t)});
-location.href=a.dataset.ios});})();
+if(!A&&!I)return;
+if(/musical_ly|Bytedance|TikTok|Instagram|FBAN|FBAV|FB_IAB|Line\//i.test(u))return;
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-ios]");if(!a)return;
+e.preventDefault();var w=a.href,t;
+function go(){clearTimeout(t);location.href=w}
+function stop(){clearTimeout(t)}
+document.addEventListener("visibilitychange",function(){if(document.hidden)stop()});
+window.addEventListener("pagehide",stop);
+t=setTimeout(go,1200);
+try{location.href=A?a.dataset.and+"S.browser_fallback_url="+encodeURIComponent(w)+";end":a.dataset.ios}catch(x){go()}});})();
 </script>
 </body>
 </html>
