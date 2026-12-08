@@ -1,0 +1,401 @@
+:root{
+  --bg:#131110;
+  --fg:#F4EDE1;
+  --dim:#A69B8B;
+  --line:rgba(244,237,225,0.15);
+  --accent:#C4794C;
+  --pad:22px;
+  --max:760px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+
+html{
+  -webkit-text-size-adjust:100%;
+  background:var(--bg);
+}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--fg);
+  font-family:"IBM Plex Sans Arabic","Helvetica Neue",Arial,sans-serif;
+  font-weight:300;
+  font-size:16px;
+  line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+::selection{background:var(--accent);color:#131110}
+
+a{color:inherit}
+
+.wrap{
+  max-width:var(--max);
+  margin:0 auto;
+  padding:0 var(--pad) 64px;
+}
+
+/* header */
+.site-head{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:14px;
+  padding-top:20px;
+}
+.brand{
+  font-size:12px;
+  color:var(--dim);
+  line-height:1.4;
+}
+.lang-btn{
+  background:none;
+  border:1px solid var(--line);
+  color:var(--fg);
+  font-family:inherit;
+  font-weight:400;
+  font-size:12px;
+  line-height:1;
+  padding:8px 14px;
+  border-radius:999px;
+  cursor:pointer;
+  min-height:34px;
+}
+.lang-btn:hover,.lang-btn:focus-visible{border-color:var(--accent);color:var(--accent)}
+.lang-btn:focus-visible{outline:1px solid var(--accent);outline-offset:2px}
+
+/* hero */
+.hero{
+  padding-top:clamp(28px,7vw,60px);
+}
+.portrait{
+  display:block;
+  width:124px;
+  height:124px;
+  border-radius:50%;
+  object-fit:cover;
+  object-position:50% 38%;
+  filter:grayscale(1) contrast(1.04) brightness(1.02);
+  border:1px solid rgba(244,237,225,0.22);
+}
+.eyebrow{
+  font-size:12px;
+  color:var(--dim);
+  margin:24px 0 0;
+}
+html[lang="en"] .eyebrow{
+  font-size:11px;
+  letter-spacing:0.16em;
+  text-transform:uppercase;
+}
+h1.name{
+  font-family:"Amiri","Amiri Fallback",Georgia,serif;
+  font-weight:700;
+  font-size:clamp(40px,12vw,80px);
+  line-height:1.04;
+  margin:10px 0 0;
+  letter-spacing:0;
+}
+html[lang="en"] h1.name{
+  font-size:clamp(36px,9.6vw,64px);
+  line-height:1.05;
+  letter-spacing:-0.01em;
+}
+.role{
+  color:var(--dim);
+  font-size:clamp(15px,4.1vw,18px);
+  line-height:1.65;
+  margin:12px 0 0;
+  max-width:300px;
+}
+.hero-line{
+  margin:26px 0 0;
+  padding-top:14px;
+  border-top:1px solid var(--line);
+  font-size:13px;
+  color:var(--fg);
+  opacity:.85;
+  font-variant-numeric:tabular-nums;
+}
+
+/* sections */
+section{
+  margin-top:clamp(60px,12vw,104px);
+}
+h2.sec{
+  font-family:"Amiri","Amiri Fallback",Georgia,serif;
+  font-weight:700;
+  font-size:clamp(29px,8.4vw,46px);
+  line-height:1.12;
+  margin:0 0 6px;
+  padding-top:clamp(18px,3.6vw,26px);
+  border-top:1px solid var(--line);
+}
+html[lang="en"] h2.sec{
+  font-size:clamp(26px,7vw,38px);
+  letter-spacing:-0.01em;
+}
+h3{
+  font-size:clamp(16px,3.9vw,18px);
+  font-weight:500;
+  margin:clamp(32px,6vw,44px) 0 10px;
+  line-height:1.5;
+}
+p{
+  margin:0 0 12px;
+  max-width:60ch;
+}
+p.lead{
+  font-size:clamp(17px,4.3vw,20px);
+  line-height:1.72;
+  margin-top:14px;
+}
+.cap{
+  font-size:13px;
+  line-height:1.75;
+  color:var(--dim);
+  margin-top:14px;
+  max-width:58ch;
+}
+
+/* stats */
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  margin:24px 0 4px;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.stat{
+  padding:18px 0 16px;
+  padding-inline-start:14px;
+  border-inline-start:1px solid var(--line);
+  min-width:0;
+}
+.stat:first-child{
+  border-inline-start:0;
+  padding-inline-start:0;
+}
+.stat-n{
+  display:block;
+  font-size:clamp(27px,7.8vw,44px);
+  font-weight:400;
+  line-height:1;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.stat-sub{
+  display:block;
+  font-size:12px;
+  line-height:1.4;
+  color:var(--dim);
+  margin-top:7px;
+}
+
+/* rows */
+.rows{
+  border-top:1px solid var(--line);
+  margin:18px 0 0;
+}
+.row{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:18px;
+  padding:13px 0;
+  border-bottom:1px solid var(--line);
+}
+.row .k{
+  font-size:15px;
+  color:var(--fg);
+  min-width:0;
+}
+.row .v{
+  font-size:clamp(15px,4vw,18px);
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+  color:var(--fg);
+}
+.row.col{
+  display:block;
+}
+.row.col .k{
+  display:block;
+  font-weight:500;
+}
+.row.col .v{
+  display:block;
+  white-space:normal;
+  font-size:14px;
+  line-height:1.7;
+  color:var(--dim);
+  margin-top:3px;
+}
+a.row-link{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:18px;
+  padding:13px 0;
+  border-bottom:1px solid var(--line);
+  text-decoration:none;
+}
+a.row-link:hover .v,a.row-link:focus-visible .v{color:var(--accent)}
+a.row-link:hover .k,a.row-link:focus-visible .k{color:var(--accent)}
+a.row-link .v{white-space:nowrap;font-size:14px;color:var(--dim)}
+
+/* lists */
+ul.list{
+  list-style:none;
+  padding:0;
+  margin:6px 0 10px;
+}
+ul.list li{
+  position:relative;
+  padding-inline-start:20px;
+  margin-bottom:9px;
+  max-width:58ch;
+}
+ul.list li::before{
+  content:"";
+  position:absolute;
+  inset-inline-start:0;
+  top:.78em;
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:var(--accent);
+}
+ol.steps{
+  list-style:none;
+  padding:0;
+  margin:8px 0 10px;
+  counter-reset:s;
+}
+ol.steps li{
+  counter-increment:s;
+  position:relative;
+  padding-inline-start:32px;
+  margin-bottom:11px;
+  font-size:15px;
+  line-height:1.75;
+  max-width:58ch;
+}
+ol.steps li::before{
+  content:counter(s,decimal-leading-zero);
+  position:absolute;
+  inset-inline-start:0;
+  top:.25em;
+  font-size:11px;
+  letter-spacing:0.06em;
+  color:var(--accent);
+  font-variant-numeric:tabular-nums;
+}
+
+/* packages */
+.pkgs{
+  margin-top:20px;
+  border-top:1px solid var(--line);
+}
+.pkg{
+  padding:20px 0 18px;
+  border-bottom:1px solid var(--line);
+}
+.pkg .idx{
+  display:block;
+  font-size:11px;
+  letter-spacing:0.1em;
+  color:var(--accent);
+  font-variant-numeric:tabular-nums;
+}
+.pkg h4{
+  font-family:"Amiri","Amiri Fallback",Georgia,serif;
+  font-weight:700;
+  font-size:clamp(21px,5.8vw,27px);
+  line-height:1.25;
+  margin:6px 0 0;
+}
+html[lang="en"] .pkg h4{
+  font-family:inherit;
+  font-weight:500;
+  font-size:clamp(18px,4.6vw,21px);
+  letter-spacing:-0.005em;
+}
+.pkg .meta{
+  display:block;
+  font-size:13px;
+  color:var(--accent);
+  margin-top:4px;
+  font-variant-numeric:tabular-nums;
+}
+.pkg p{
+  margin:6px 0 0;
+  font-size:15px;
+  color:var(--fg);
+  opacity:.92;
+}
+
+/* callout */
+.callout{
+  margin-top:28px;
+  padding:16px 18px;
+  border:1px solid var(--line);
+  border-inline-start:2px solid var(--accent);
+  font-size:15px;
+  line-height:1.7;
+}
+.callout strong{
+  display:block;
+  font-weight:500;
+  font-size:12px;
+  color:var(--accent);
+  margin-bottom:4px;
+}
+
+/* contact */
+.email{
+  display:inline-block;
+  margin:18px 0 4px;
+  font-size:16px;
+  font-weight:400;
+  color:var(--accent);
+  text-decoration:none;
+  border-bottom:1px solid rgba(196,121,76,.45);
+  padding-bottom:3px;
+  word-break:break-word;
+  line-height:1.4;
+}
+.email:hover,.email:focus-visible{border-bottom-color:var(--accent)}
+
+/* footer */
+.foot{
+  margin-top:clamp(52px,11vw,88px);
+  padding-top:16px;
+  border-top:1px solid var(--line);
+  font-size:12px;
+  color:var(--dim);
+  line-height:1.7;
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 18px;
+  justify-content:space-between;
+}
+
+/* language switching */
+html[lang="ar"] .i18n-en{display:none}
+html[lang="en"] .i18n-ar{display:none}
+
+@media (min-width:720px){
+  :root{--pad:40px}
+  .portrait{width:150px;height:150px}
+  .stat{padding-inline-start:22px}
+  .row{padding:15px 0}
+  .role{max-width:36ch}
+  .email{font-size:21px}
+}
+
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+}
